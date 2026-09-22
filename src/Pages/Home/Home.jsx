@@ -1,17 +1,25 @@
+import { useState } from "react";
 import CountriesNav from "./CountriesNav";
 import Hero from "./Hero";
-import CountryCard from "../CountryCard/CountryCard";
+import CountryPC from "../CountryPC/CountryPC";
 
 function Home() {
+    const [searchResult, setSearchResult] = useState(null);
+
     return (
         <>
             <CountriesNav />
-            <Hero />
-            <div className="flex justify-center py-10 ">
-                <CountryCard countryName="Brazil" />
-            </div>
- 
+            <Hero onSearchResult={setSearchResult} />
 
+            {searchResult && (
+                <div className="flex justify-center py-6">
+                    <CountryPC
+                        code={searchResult.code}
+                        name={searchResult.name}
+                        flagEmoji={searchResult.flagEmoji}
+                    />
+                </div>
+            )}
         </>
     );
 }

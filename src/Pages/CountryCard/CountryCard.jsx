@@ -1,7 +1,10 @@
 import { useState, useEffect } from "react";
+import { useParams } from "react-router-dom";
 
-function CountryCard({ countryName }) {
-    const [country, setCountry] = useState(null);
+function CountryCard() {
+    const { country } = useParams();
+
+    const [countryData, setCountryData] = useState(null);
     const [weather, setWeather] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
@@ -13,18 +16,17 @@ function CountryCard({ countryName }) {
                 setError(null);
 
                 const countryRes = await fetch(
-                    `https://api.restcountries.com/countries/v5/names.common/${countryName}?response_fields=names.common,capitals,population,region,currencies,languages,flag.emoji`,
+                    `https://api.restcountries.com/countries/v5/codes.alpha_3/${country}?response_fields=names.common,capitals,population,region,currencies,languages,flag.emoji`,
                     {
                         headers: {
                             Authorization: "Bearer rc_live_17d7d11e10364a4d92a739921b429c5e"
                         }
                     }
                 );
-                const countryData = await countryRes.json();
-                const countryInfo = countryData.data.objects[0];
-                setCountry(countryInfo);
+                const countryRaw = await countryRes.json();
+                const countryInfo = countryRaw.data.objects[0];
+                setCountryData(countryInfo);
 
-                // نکته: coordinates داخل capitals[0] هست، نه مستقیم روی خود کشور
                 const { lat, lng } = countryInfo.capitals[0].coordinates;
                 const weatherRes = await fetch(
                     `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lng}&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code&timezone=auto`
@@ -41,62 +43,60 @@ function CountryCard({ countryName }) {
         }
 
         fetchData();
-    }, [countryName]);
+    }, [country]);
 
     if (loading) {
         return (
-            <div className="card w-96 bg-base-100 shadow-xl">
-                <div className="card-body items-center">
-                    <span className="loading loading-spinner loading-lg"></span>
-                </div>
+            <div className="flex justify-center py-10">
+                <span className="loading loading-spinner loading-lg"></span>
             </div>
         );
     }
 
     if (error) {
         return (
-            <div className="card w-96 bg-base-100 shadow-xl">
-                <div className="card-body">
-                    <p className="text-error">{error}</p>
-                </div>
+            <div className="flex justify-center py-10">
+                <p className="text-error">{error}</p>
             </div>
         );
     }
 
     return (
-        <div dir="rtl" className="card w-96 bg-base-100 shadow-xl">
-            <div className="card-body">
+        <div dir="rtl" className="flex justify-center py-10">
+            <div className="card w-96 bg-base-100 shadow-xl">
+                <div className="card-body">
 
-                <h2 className="card-title text-2xl">
-                    {country.flag.emoji} {country.names.common}
-                </h2>
+                    <h2 className="card-title text-2xl">
+                        {countryData.flag.emoji} {countryData.names.common}
+                    </h2>
 
-                <div className="divider my-1"></div>
+                    <div className="divider my-1"></div>
 
-                <div className="space-y-1 text-base-content/80">
-                    <p>🏛️ پایتخت: {country.capitals?.[0]?.name}</p>
-                    <p>👥 جمعیت: {country.population?.toLocaleString()} نفر</p>
-                    <p>🌍 منطقه: {country.region}</p>
-                    <p>
-                        💰 واحد پول:
-                        {country.currencies?.map((c) => c.name).join(", ")}
-                    </p>
-                    <p>
-                        🗣️ زبان:
-                        {country.languages?.map((l) => l.name).join(", ")}
-                    </p>
-                </div>
-
-                <div className="divider my-1"></div>
-
-                {weather && (
-                    <div className="grid grid-cols-2 gap-2 text-base-content/80">
-                        <p>🌡️ دما: {weather.temperature_2m}°C</p>
-                        <p>💧 رطوبت: {weather.relative_humidity_2m}%</p>
-                        <p>💨 باد: {weather.wind_speed_10m} km/h</p>
+                    <div className="space-y-1 text-base-content/80">
+                        <p>🏛️ پایتخت: {countryData.capitals?.[0]?.name}</p>
+                        <p>👥 جمعیت: {countryData.population?.toLocaleString()} نفر</p>
+                        <p>🌍 منطقه: {countryData.region}</p>
+                        <p>
+                            💰 واحد پول:{" "}
+                            {countryData.currencies?.map((c) => c.name).join(", ")}
+                        </p>
+                        <p>
+                            🗣️ زبان:{" "}
+                            {countryData.languages?.map((l) => l.name).join(", ")}
+                        </p>
                     </div>
-                )}
 
+                    <div className="divider my-1"></div>
+
+                    {weather && (
+                        <div className="grid grid-cols-2 gap-2 text-base-content/80">
+                            <p>🌡️ دما: {weather.temperature_2m}°C</p>
+                            <p>💧 رطوبت: {weather.relative_humidity_2m}%</p>
+                            <p>💨 باد: {weather.wind_speed_10m} km/h</p>
+                        </div>
+                    )}
+
+                </div>
             </div>
         </div>
     );
