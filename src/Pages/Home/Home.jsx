@@ -12,16 +12,21 @@ function Home() {
             <Hero onSearchResult={setSearchResult} />
 
             {searchResult && (
-                <div className="flex justify-center py-6">
+                <div className="flex justify-center py-6 bg-black">
                     <CountryPC
                         code={searchResult.code}
                         name={searchResult.name}
                         flagEmoji={searchResult.flagEmoji}
                     />
+                    
                 </div>
+                
             )}
+            
         </>
+        
     );
 }
+
 
 export default Home;

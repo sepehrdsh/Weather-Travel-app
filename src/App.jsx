@@ -6,6 +6,7 @@ import  Favorites  from "./Pages/Favorites/Favorites";
 import About from "./Pages/About/About";
 import Countries from "./Pages/Countries/Countries";
 import CountryCard from "./Pages/CountryCard/CountryCard";
+import "flag-icons/css/flag-icons.min.css";
 
 
 

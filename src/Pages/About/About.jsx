@@ -2,7 +2,6 @@ function About() {
     return (
         <div dir="rtl" className="bg-white min-h-screen">
 
-            {/* Hero Section */}
             <section className="px-6 py-20">
                 <div className="max-w-4xl mx-auto text-center">
                     <span className="badge badge-primary badge-lg mb-6">
@@ -10,9 +9,9 @@ function About() {
                     </span>
 
                     <h1 className="text-5xl font-bold text-gray-900 leading-tight mb-6">
-                        دنیا رو یه جستجو
-                        <span className="text-primary"> فاصله‌ت </span>
-                        باهاش داره
+                        دنیا ، یه جستجو باهات
+                        <span className="text-primary"> فاصله‌  </span>
+                         داره
                     </h1>
 
                     <p className="text-lg text-gray-600 leading-8 max-w-2xl mx-auto">
@@ -25,7 +24,6 @@ function About() {
 
             <div className="divider max-w-4xl mx-auto"></div>
 
-            {/* Story Section */}
             <section className="px-6 py-16">
                 <div className="max-w-4xl mx-auto">
                     <h2 className="text-3xl font-bold text-gray-900 mb-4">
@@ -42,7 +40,6 @@ function About() {
                 </div>
             </section>
 
-            {/* Features Section */}
             <section className="px-6 py-16 bg-gray-50">
                 <div className="max-w-5xl mx-auto">
                     <h2 className="text-3xl font-bold text-gray-900 mb-10 text-center">
@@ -88,7 +85,6 @@ function About() {
                 </div>
             </section>
 
-            {/* Stats Section */}
             <section className="px-6 py-16">
                 <div className="max-w-4xl mx-auto">
                     <div className="stats stats-vertical md:stats-horizontal shadow w-full">
@@ -111,7 +107,6 @@ function About() {
                 </div>
             </section>
 
-            {/* Creator Section */}
             <section className="px-6 py-16 bg-gray-50">
                 <div className="max-w-2xl mx-auto text-center">
                     <h2 className="text-3xl font-bold text-gray-900 mb-10">
@@ -139,7 +134,6 @@ function About() {
                 </div>
             </section>
 
-            {/* Closing CTA */}
             <section className="px-6 py-20 bg-primary">
                 <div className="max-w-2xl mx-auto text-center">
                     <h2 className="text-3xl font-bold text-white mb-4">

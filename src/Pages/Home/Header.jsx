@@ -1,7 +1,15 @@
 import Logo from "../../assets/Images/Logo.png";
 import { NavLink } from "react-router-dom";
+import { useState } from "react";
+import Modal  from "../../Components/Modal";
 
 function Header() {
+      const [isModalOpen , setIsModalOpen] = useState(false);
+
+  const toggleModal = () => {
+    setIsModalOpen(true)
+  }
+
     return(
         <header className="w-full px-6 py-4">
             <div className="navbar bg-white text-black rounded-2xl shadow-sm">
@@ -19,7 +27,8 @@ function Header() {
                             </ul>
                         </nav>
                         <div>
-                            <NavLink to="/Favorites" className="btn btn-primary"> علاقه‌مندی‌ها </NavLink>
+                         <button onClick={toggleModal} className="btn btn-primary"> علاقه‌مندی‌ها </button>
+                            {isModalOpen && <Modal setIsModalOpen={setIsModalOpen} />}
                         </div>
                     </div>
                 </div>

@@ -1,6 +1,31 @@
 import { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
 
+
+function getWeatherDescription(code) {
+    const weatherCodes = {
+        0: "☀️ آسمان صاف",
+        1: "🌤️ کمی ابری",
+        2: "⛅ نیمه‌ابری",
+        3: "☁️ ابری",
+        45: "🌫️ مه",
+        48: "🌫️ مه یخ‌زده",
+        51: "🌦️ نم‌نم باران",
+        53: "🌦️ باران ملایم",
+        55: "🌧️ باران شدید",
+        61: "🌧️ باران کم",
+        63: "🌧️ باران متوسط",
+        65: "🌧️ باران شدید",
+        71: "🌨️ برف کم",
+        73: "🌨️ برف متوسط",
+        75: "❄️ برف شدید",
+        80: "🌦️ رگبار کم",
+        81: "🌧️ رگبار متوسط",
+        82: "⛈️ رگبار شدید",
+        95: "⛈️ رعد و برق",
+    };
+    return weatherCodes[code] || "نامشخص";
+}
 function CountryCard() {
     const { country } = useParams();
 
@@ -14,9 +39,9 @@ function CountryCard() {
             try {
                 setLoading(true);
                 setError(null);
-
+                console.log("country param:", country);
                 const countryRes = await fetch(
-                    `https://api.restcountries.com/countries/v5/codes.alpha_3/${country}?response_fields=names.common,capitals,population,region,currencies,languages,flag.emoji`,
+                    `https://api.restcountries.com/countries/v5/codes.alpha_2/${country}?response_fields=names.common,capitals,population,region,currencies,languages,codes.alpha_2`,
                     {
                         headers: {
                             Authorization: "Bearer rc_live_17d7d11e10364a4d92a739921b429c5e"
@@ -24,15 +49,20 @@ function CountryCard() {
                     }
                 );
                 const countryRaw = await countryRes.json();
+                console.log("raw response:", countryRaw);
                 const countryInfo = countryRaw.data.objects[0];
                 setCountryData(countryInfo);
 
+
+                console.log(countryInfo.capitals[0]);
                 const { lat, lng } = countryInfo.capitals[0].coordinates;
                 const weatherRes = await fetch(
-                    `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lng}&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code&timezone=auto`
+                    `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lng}&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code,apparent_temperature,cloud_cover&timezone=auto`
                 );
                 const weatherData = await weatherRes.json();
+                console.log(weatherData);
                 setWeather(weatherData.current);
+                console.log(weatherData.current);
 
             } catch (err) {
                 console.error(err);
@@ -64,14 +94,10 @@ function CountryCard() {
     return (
         <div dir="rtl" className="flex justify-center py-10">
             <div className="card w-96 bg-base-100 shadow-xl">
-                <div className="card-body">
-
-                    <h2 className="card-title text-2xl">
-                        {countryData.flag.emoji} {countryData.names.common}
-                    </h2>
-
+                <div className="card-body flex">
+                    <div className="flex items-center justify-center">
+                     <span className={`fi fi-${countryData.codes?.alpha_2?.toLowerCase()} text-9xl`}></span>                    </div>
                     <div className="divider my-1"></div>
-
                     <div className="space-y-1 text-base-content/80">
                         <p>🏛️ پایتخت: {countryData.capitals?.[0]?.name}</p>
                         <p>👥 جمعیت: {countryData.population?.toLocaleString()} نفر</p>
@@ -88,13 +114,16 @@ function CountryCard() {
 
                     <div className="divider my-1"></div>
 
-                    {weather && (
-                        <div className="grid grid-cols-2 gap-2 text-base-content/80">
-                            <p>🌡️ دما: {weather.temperature_2m}°C</p>
-                            <p>💧 رطوبت: {weather.relative_humidity_2m}%</p>
-                            <p>💨 باد: {weather.wind_speed_10m} km/h</p>
-                        </div>
-                    )}
+                        {weather && (
+                            <div className="grid grid-cols-2 gap-2 text-base-content/80">
+                                <p>{getWeatherDescription(weather.weather_code)}</p>
+                                <p>🌡️ دما:{" ° "}{weather.temperature_2m}C</p>
+                                <p>🤔 دمای احساسی: {weather.apparent_temperature}°C</p>
+                                <p>💧 رطوبت: {weather.relative_humidity_2m}%</p>
+                                <p>☁️ پوشش ابر: {weather.cloud_cover}%</p>
+                                <p>💨 باد: {weather.wind_speed_10m}km/h</p>
+                            </div>
+                        )}
 
                 </div>
             </div>
