@@ -1,14 +1,30 @@
 import Logo from "../../assets/Images/Logo.png";
-import { NavLink } from "react-router-dom";
-import { useState } from "react";
-import Modal  from "../../Components/Modal";
+import { NavLink, useNavigate } from "react-router-dom";
+import { useContext, useState } from "react";
+import Modal  from "./Modal";
+import {AuthContext} from "../Context/AuthenticateContext";
+
+
 
 function Header() {
       const [isModalOpen , setIsModalOpen] = useState(false);
+      const { user , setUser } = useContext(AuthContext);
+      const navigate = useNavigate();
 
-  const toggleModal = () => {
-    setIsModalOpen(true)
-  }
+      function handleFavorite () {
+        if(user) {
+            navigate("/Favorites");
+        } else{
+            setIsModalOpen(true);
+        }
+      }
+
+      function handleLogout () {
+        localStorage.removeItem("currentUser");
+        setUser(null);
+        navigate("/");
+      }
+
 
     return(
         <header className="w-full px-6 py-4">
@@ -27,16 +43,23 @@ function Header() {
                             </ul>
                         </nav>
                         <div>
-                         <button onClick={toggleModal} className="btn btn-primary"> علاقه‌مندی‌ها </button>
+                         <button onClick={handleFavorite} className="btn btn-primary"> علاقه‌مندی‌ها </button>
                             {isModalOpen && <Modal setIsModalOpen={setIsModalOpen} />}
                         </div>
                     </div>
                 </div>
                 <div className="navbar-end">
+                    {user ? (
+                        <div className="flex items-center">
+                            <span>{user.fullname}</span>
+                            <button onClick={handleLogout} className="btn btn-primary"> خروج </button>
+                            </div>
+                    ) : (
                     <div className="flex items-center gap-2">
-                        <div><button className="btn btn-outline btn-primary">ورود</button></div>
-                        <div><button className="btn btn-primary">ثبت نام</button></div>
+                        <NavLink to="/Login"><button className="btn btn-outline btn-primary">ورود</button></NavLink>
+                        <NavLink to="/Signup"><button className="btn btn-primary">ثبت نام</button></NavLink>
                     </div>
+                    )}
                 </div>
             </div>
         </header>

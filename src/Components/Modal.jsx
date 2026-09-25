@@ -1,4 +1,7 @@
+import { Link } from "react-router-dom";
+
 function Modal({ setIsModalOpen }) {
+
   function handleClose() {
     setIsModalOpen(false);
   }
@@ -17,8 +20,8 @@ function Modal({ setIsModalOpen }) {
           برای دیدن علاقه‌مندی‌ها وارد شوید یا ثبت نام کنید
         </h3>
         <div className="modal-action">
-          <button className="btn btn-primary"> ورود </button>
-          <button className="btn btn-outline"> ثبت‌ نام </button>
+          <Link to="/Login"><button className="btn btn-primary"> ورود </button></Link>
+          <Link to="/Signup"><button className="btn btn-outline"> ثبت‌ نام </button></Link>
         </div>
       </div>
     </dialog>

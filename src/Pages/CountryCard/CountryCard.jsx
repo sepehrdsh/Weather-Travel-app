@@ -1,5 +1,10 @@
 import { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
+import { HeartPlus } from "lucide-react";
+import Modal from "../../Components/Modal";
+import { AuthContext  } from "../../Context/AuthenticateContext";
+import { useContext } from "react";
+
 
 
 function getWeatherDescription(code) {
@@ -27,12 +32,45 @@ function getWeatherDescription(code) {
     return weatherCodes[code] || "نامشخص";
 }
 function CountryCard() {
+    const { user , favorites , setFavorites } = useContext(AuthContext);
+    
+    
     const { country } = useParams();
 
     const [countryData, setCountryData] = useState(null);
     const [weather, setWeather] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
+    const [isModalOpen , setIsModalOpen] = useState(false);
+
+    function handleHeartClick (){
+        if(!user) {
+            setIsModalOpen(true);
+            console.log(" add to favorite:" , country);
+            return;
+
+        }
+
+        let alreadyExists = false;
+        for(let i =0; i< favorites.length ; i++) {
+            if(favorites[i].code === country){
+                alreadyExists = true;
+            }
+        }
+        if(alreadyExists) {
+             console.log("این کشور قبلاً به علاقه‌مندی‌ها اضافه شده");
+            return;
+        }
+
+        const newFavorite = {
+            code : country,
+            name: countryData.names?.common,
+        };
+
+        const updateFavorites = [...favorites , newFavorite];
+        setFavorites(updateFavorites);
+        localStorage.setItem("favorites" , JSON.stringify(updateFavorites));
+    }
 
     useEffect(() => {
         async function fetchData() {
@@ -125,6 +163,10 @@ function CountryCard() {
                             </div>
                         )}
 
+                </div>
+                <div dir="ltr" className="pl-3 mb-1">
+                    <button onClick={handleHeartClick} className="btn"><HeartPlus className="size-10" /></button>
+                    {isModalOpen && <Modal setIsModalOpen={setIsModalOpen} />}
                 </div>
             </div>
         </div>
