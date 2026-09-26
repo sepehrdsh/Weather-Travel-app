@@ -12,7 +12,7 @@ function Home() {
             <Hero onSearchResult={setSearchResult} />
 
             {searchResult && (
-                <div className="flex justify-center py-6 bg-black">
+                <div className="flex justify-self-center items-center w-20 bg-blue-200">
                     <CountryPC
                         code={searchResult.code}
                         name={searchResult.name}

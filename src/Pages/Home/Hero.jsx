@@ -42,23 +42,31 @@ function Hero({ onSearchResult }) {
       <div className="max-w-7xl mx-auto flex items-center gap-12">
         <div className="w-1/2">
           <div className="mb-5">
-            <span className="badge badge-primary badge-lg py-5"> ☀️ آب و هوا در سراسر جهان</span>
           </div>
           <div className="mb-6">
-            <p className="text-primary text-5xl font-bold leading-tight"> آب و هوای هر نقطه از دنیا،<br /> ساده و سریع</p>
+            <p className="text-primary text-5xl font-bold leading-tight"> آب و هوا و یه سری جزئیات دیگه در هر نقطه از دنیا،<br /> ساده و سریع</p>
             </div>
 
         <div className="mb-8">
-          <p className="text-lg text-primary leading-8"> کشور یا شهر مورد نظرت رو جستجو کن و <br /> وضعیت آب و هوا رو ببین</p></div>
+          <p className="text-lg text-primary leading-8 font-bold"> کشور یا شهر مورد نظرت رو جستجو کن و  اطلاعات  خودتو به چالش بکش</p></div>
           <form onSubmit={handleSearch} className="join w-full max-w-xl">
-            <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="نام شهر یا کشور را وارد کنید" className="input input-bordered join-item w-full"/>
-            <button type="submit" className="btn btn-primary join-item"><span>جستجو</span></button>
+            <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="نام شهر یا کشور را وارد کنید" className="input input-bordered join-item w-full bg-[#9898bd38] placeholder-black text-black"/>
+            <button type="submit" className="btn btn-primary join-item bg-[#2420f3]"><span>جستجو</span></button>
           </form>
         </div>
-        <div className="w-1/2">
-            <img src={Heropic} alt="weather landscape" className=" w-full h-auto object-cover 
-            [clip-path:polygon(50%_2%,58%_3%,66%_6%,73%_10%,80%_14%,86%_19%,91%_26%,95%_34%,97%_43%,96%_52%,93%_60%,88%_67%,82%_73%,75%_78%,68%_83%,60%_87%,52%_90%,44%_91%,36%_89%,28%_85%,21%_80%,14%_74%,9%_67%,5%_59%,3%_50%,3%_41%,5%_32%,9%_24%,14%_17%,21%_11%,28%_7%,36%_4%,44%_2%)]"/>
-        </div>
+          <div className="w-1/2 relative flex items-center justify-center py-6">
+              <div className="absolute -top-0.5 left-15 w-30 h-10 bg-slate-200/70 rounded-full -rotate-12"></div>
+              <div className="absolute top-1/3 -left-8 w-7 h-24 bg-slate-200/71 rounded-full rotate-6"></div>
+              <div className="absolute -bottom-2 left-20 w-24 h-14 bg-slate-200/70 rounded-full -rotate-6"></div>
+              <div className="absolute bottom-4 -right-2 w-20 h-12 bg-slate-200/70 rounded-full rotate-12"></div>
+
+              <img
+                  src={Heropic}
+                  alt="weather landscape"
+                  className="relative w-full h-auto object-cover shadow-lg"
+                  style={{ borderRadius: "58% 42% 35% 65% / 45% 38% 62% 55%" }}
+              />
+          </div>
       </div>
     </section>
   );

@@ -135,11 +135,11 @@ function About() {
             </section>
 
             <section className="px-6 py-20 bg-primary">
-                <div className="max-w-2xl mx-auto text-center">
-                    <h2 className="text-3xl font-bold text-white mb-4">
+                <div className="w-2xl mx-auto text-center">
+                    <h2 className="text-3xl font-bold text-white">
                         همین حالا شروع کن
                     </h2>
-                    <p className="text-white/90 mb-8 text-lg">
+                    <p className="text-white/90 mb-5 text-lg">
                         اولین مقصدت رو انتخاب کن، بقیه‌ش با SkyNow
                     </p>
                     <a href="/" className="btn btn-lg bg-white text-primary hover:bg-white/90 border-none">

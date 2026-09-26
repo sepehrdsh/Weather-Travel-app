@@ -2,8 +2,6 @@ import { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
 import CountryPC from "../../Pages/CountryPC/CountryPC";
 
-// چون API فقط region های Africa, Americas, Antarctic, Asia, Europe, Oceania رو می‌شناسه
-// و آمریکای شمالی/جنوبی زیرمجموعه‌ی subregion هستن، این نگاشت رو می‌سازیم
 const continentQueryMap = {
     asia: { type: "region", value: "Asia" },
     africa: { type: "region", value: "Africa" },
@@ -74,7 +72,7 @@ function Countries() {
     }
 
     return (
-        <div className="flex flex-wrap justify-center gap-4 py-10 px-6">
+        <div className="flex flex-wrap justify-center gap-4 py-10 px-6 bg-blue-700">
             {countries.map((c) => (
                 <CountryPC
                     key={c.codes.alpha_2}

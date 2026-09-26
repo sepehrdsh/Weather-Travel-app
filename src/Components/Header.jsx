@@ -1,8 +1,8 @@
-import Logo from "../../assets/Images/Logo.png";
+import Logo from "../assets/Images/Logo.png";
 import { NavLink, useNavigate } from "react-router-dom";
 import { useContext, useState } from "react";
 import Modal  from "./Modal";
-import {AuthContext} from "../Context/AuthenticateContext";
+import { AuthContext } from "../Context/AuthenticateContext";
 
 
 
@@ -27,15 +27,15 @@ function Header() {
 
 
     return(
-        <header className="w-full px-6 py-4">
-            <div className="navbar bg-white text-black rounded-2xl shadow-sm">
-                <div className="navbar-start">
+        <header className="w-full px-5 py-3">
+            <div className="navbar text-black rounded-2xl shadow-xl flex gap-5 px-5">
+                <div className="">
                     <div>
-                        <img src={Logo} alt="logo-site " className="w-35" />
+                        <img src={Logo} alt="logo-site " className="w-40" />
                     </div>
                 </div>
-                <div className="navbar-center">
-                    <div className="flex items-center pl-140 gap-10">
+                <div className="navbar-start">
+                    <div className="flex items-center gap-10">
                         <nav>
                             <ul className="flex items-center gap-6">
                                 <li><NavLink to="/" className="hover:text-primary"> صفحه اصلی </NavLink></li>
