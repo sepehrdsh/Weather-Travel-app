@@ -8,9 +8,7 @@ function Favorites() {
   return (
     <div className="bg-white min-h-screen py-10 px-6">
       {favorites.length === 0 ? (
-        <p className="text-center text-base-content/60">
-          هنوز کشوری به علاقه‌مندی‌ها اضافه نکردی
-        </p>
+        <p className="text-center text-base-content/60"> هنوز کشوری به علاقه‌مندی‌ها اضافه نکردی </p>
       ) : (
         <div className="flex flex-wrap justify-center gap-4">
           {favorites.map((fav) => (

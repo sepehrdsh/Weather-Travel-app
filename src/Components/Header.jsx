@@ -1,69 +1,67 @@
 import Logo from "../assets/Images/Logo.png";
 import { NavLink, useNavigate } from "react-router-dom";
 import { useContext, useState } from "react";
-import Modal  from "./Modal";
+import Modal from "./Modal";
 import { AuthContext } from "../Context/AuthenticateContext";
 
-
-
 function Header() {
-      const [isModalOpen , setIsModalOpen] = useState(false);
-      const { user , setUser } = useContext(AuthContext);
-      const navigate = useNavigate();
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const { user, setUser } = useContext(AuthContext);
+  const navigate = useNavigate();
 
-      function handleFavorite () {
-        if(user) {
-            navigate("/Favorites");
-        } else{
-            setIsModalOpen(true);
-        }
-      }
+  function handleFavorite() {
+    if (user) {
+      navigate("/Favorites");
+    } else {
+      setIsModalOpen(true);
+    }
+  }
 
-      function handleLogout () {
-        localStorage.removeItem("currentUser");
-        setUser(null);
-        navigate("/");
-      }
+  function handleLogout() {
+    localStorage.removeItem("currentUser");
+    setUser(null);
+    navigate("/");
+  }
 
+  return (
+    <header className="w-full px-5 py-3 relative z-20">
+      <div className="navbar min-h-16 text-white rounded-full bg-[#172b63]/70 backdrop-blur-xl border border-white/20 shadow-[0_8px_30px_rgba(0,0,0,0.15)] gap-5 px-7">
 
-    return(
-        <header className="w-full px-5 py-3">
-            <div className="navbar text-black rounded-2xl shadow-xl flex gap-5 px-5">
-                <div className="">
-                    <div>
-                        <img src={Logo} alt="logo-site " className="w-40" />
-                    </div>
-                </div>
-                <div className="navbar-start">
-                    <div className="flex items-center gap-10">
-                        <nav>
-                            <ul className="flex items-center gap-6">
-                                <li><NavLink to="/" className="hover:text-primary"> صفحه اصلی </NavLink></li>
-                                <li><NavLink to="/About" className="hover:text-primary"> درباره ما </NavLink></li>
-                            </ul>
-                        </nav>
-                        <div>
-                         <button onClick={handleFavorite} className="btn btn-primary"> علاقه‌مندی‌ها </button>
-                            {isModalOpen && <Modal setIsModalOpen={setIsModalOpen} />}
-                        </div>
-                    </div>
-                </div>
-                <div className="navbar-end">
-                    {user ? (
-                        <div className="flex items-center">
-                            <span>{user.fullname}</span>
-                            <button onClick={handleLogout} className="btn btn-primary"> خروج </button>
-                            </div>
-                    ) : (
-                    <div className="flex items-center gap-2">
-                        <NavLink to="/Login"><button className="btn btn-outline btn-primary">ورود</button></NavLink>
-                        <NavLink to="/Signup"><button className="btn btn-primary">ثبت نام</button></NavLink>
-                    </div>
-                    )}
-                </div>
+        <div className="navbar-start"><NavLink to="/"><img src={Logo} alt="SkyNow" className="w-32 md:w-50 " /> </NavLink></div>
+        <div className="navbar-center hidden md:flex">
+          <div className="flex items-center gap-10">
+            <nav>
+              <ul className="flex items-center gap-10 text-sm font-bold text-white">
+                <li><NavLink to="/" className="hover:text-indigo-300 transition-colors"> صفحه اصلی </NavLink></li>
+                <li><NavLink to="/About" className="hover:text-indigo-300 transition-colors"> درباره ما </NavLink> </li>
+              </ul>
+            </nav>
+
+            <div>
+              <button onClick={handleFavorite} className="btn btn-primary rounded-xl border border-indigo-400/30 bg-indigo-500/20 hover:bg-indigo-500/40 text-white pt-1"> علاقه‌مندی‌ها</button>
+
+              {isModalOpen && (
+                <Modal setIsModalOpen={setIsModalOpen} />
+              )}
             </div>
-        </header>
-    );
+          </div>
+        </div>
+        <div className="navbar-end">
+          {user ? (
+            <div className="flex items-center gap-3">
+              <span className="text-white font-bold">{user.fullname}</span>
+              <button onClick={handleLogout} className="btn rounded-xl border border-indigo-400/40 bg-indigo-500/20 hover:bg-indigo-500/40 text-white"> خروج </button>
+            </div>
+          ) : (
+            <div className="flex items-center gap-3">
+              <NavLink to="/Login"><button className="btn btn-outline rounded-xl border-indigo-400 text-white hover:bg-indigo-500/20"> ورود</button></NavLink>
+              <NavLink to="/Signup"><button className="btn rounded-xl border-none bg-linear-to-r from-indigo-500 to-violet-500 text-white hover:from-indigo-400 hover:to-violet-400"> ثبت نام </button> </NavLink>
+            </div>
+          )}
+        </div>
+      </div>
+    </header>
+  );
 }
 
 export default Header;

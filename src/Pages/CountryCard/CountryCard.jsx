@@ -165,7 +165,7 @@ function CountryCard() {
 
                 </div>
                 <div dir="ltr" className="pl-3 mb-1">
-                    <button onClick={handleHeartClick} className="btn"><HeartPlus className="size-10" /></button>
+                    <button onClick={handleHeartClick} className="btn"><HeartPlus className="size-10" />like</button>
                     {isModalOpen && <Modal setIsModalOpen={setIsModalOpen} />}
                 </div>
             </div>
