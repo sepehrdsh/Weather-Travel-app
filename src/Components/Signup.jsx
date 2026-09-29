@@ -44,22 +44,21 @@ const [showConfirmPassword , setShowConfirmPassword] = useState(false);
             <div className="relative z-10 flex w-full max-w-4xl rounded-3xl overflow-hidden shadow-2xl bg-white">
                 <div className="hidden md:block md:w-1/2 relative">
                     <img src={LSbackground} alt="LoginSignup-bg" className="w-full h-full object-cover" />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/10 to-transparent"></div>
+                    <div className="absolute inset-0 bg-linear-to-t from-black/50 via-black/10 to-transparent"></div>
                     <div dir="rtl" className="absolute top-8 left-8 right-8 text-white">
                         <div className="flex items-center justify-center gap-2 mb-6">
-                            {/* <img src={Logo} alt="logo" className="w-8" /> */}
                             <span className="flex justify-center text-xl font-bold ">SkyNow<CloudSun className="flex -mt-0.5" /></span>
                         </div>
                         <h4 className="flex justify-center text-2xl font-bold mb-2"> دنیا منتظر شماست </h4>
                     </div>
                 </div>
 
-                <div dir="rtl" className="w-full md:w-1/2 flex flex-col items-center justify-center px-8 py-10 md:px-12">
+                <div dir="rtl" className="w-full md:w-1/2 flex flex-col items-center justify-center px-8 py-10 md:px-12 bg-[#112255]">
                     <div className="flex items-center gap-2 mb-4">
                         <img src={Logo} alt="logo-auth" className="w-35 h-15" />
                     </div>
-                    <h4 className="text-2xl font-bold mb-1 text-black"> ثبت نام </h4>
-                    <p className="text-base-content/60 text-sm mb-6 mt-2 text-center text-black"> برای استفاده از امکانات کامل سایت، ثبت نام کنید. </p>
+                    <h4 className="text-2xl font-bold mb-1 text-white"> ثبت نام </h4>
+                    <p className="text-base-content/60 text-sm mb-6 mt-2 text-center text-white"> برای استفاده از امکانات کامل سایت، ثبت نام کنید. </p>
 
                     <form onSubmit={handleSignup} className="w-full flex flex-col gap-4">
                         <div className="relative">
@@ -68,7 +67,7 @@ const [showConfirmPassword , setShowConfirmPassword] = useState(false);
                                 placeholder="نام و نام خانوادگی" 
                                 value={fullname}
                                 onChange={(e) => setFullname(e.target.value)}
-                                className="input  bg-[#b3b3b91f] w-full pr-10 text-right text-black  placeholder-black"
+                                className="input  bg-[#b3b3b91f] w-full pr-10 text-right text-white  placeholder-white"
                             />
                             <User className="size-5 text-base-content/40 absolute right-3 top-1/2 -translate-y-1/2 text-black" />
                         </div>
@@ -79,7 +78,7 @@ const [showConfirmPassword , setShowConfirmPassword] = useState(false);
                                 placeholder="ایمیل"
                                 value={username}
                                 onChange={(e) => setUsername(e.target.value)}
-                                className="input w-full bg-[#b3b3b91f] pr-10 text-right text-black  placeholder-black"
+                                className="input w-full bg-[#b3b3b91f] pr-10 text-right text-white  placeholder-white"
                             />
                             <Mail className="size-5 text-base-content/40 absolute right-3 top-1/2 -translate-y-1/2 text-black" />
                         </div>
@@ -90,7 +89,7 @@ const [showConfirmPassword , setShowConfirmPassword] = useState(false);
                                 placeholder="رمز عبور"
                                 value={password}
                                 onChange={(e) => setPassword(e.target.value)}
-                                className="input input-bordered bg-[#b3b3b91f] w-full pr-10 pl-10 text-right text-black placeholder-black"
+                                className="input input-bordered bg-[#b3b3b91f] w-full pr-10 pl-10 text-right text-white placeholder-white"
                             />
                             <Lock className="size-5 text-base-content/40 absolute right-3 top-1/2 -translate-y-1/2 text-black" />
                             <button
@@ -108,7 +107,7 @@ const [showConfirmPassword , setShowConfirmPassword] = useState(false);
                                 placeholder="تکرار رمز عبور"
                                 value={confirmpass}
                                 onChange={(e) => setConfirmpass(e.target.value)}
-                                className="input input-bordered bg-[#b3b3b91f] w-full pr-10 pl-10 text-right text-black placeholder-black"
+                                className="input input-bordered bg-[#b3b3b91f] w-full pr-10 pl-10 text-right text-white placeholder-white"
                             />
                             <Lock className="size-5 text-base-content/40 absolute right-3 top-1/2 -translate-y-1/2 text-black" />
                             <button
@@ -121,8 +120,7 @@ const [showConfirmPassword , setShowConfirmPassword] = useState(false);
                         </div>
 
                         <button type="submit" className="btn btn-primary bg-[#2420f3] w-full  gap-2 mt-2 pt-1">
-                          <CircleArrowRight className="size-5 mb-1" />  ثبت نام 
-                        </button>
+                          <CircleArrowRight className="size-5 mb-1" />  ثبت نام   </button>
 
                         {error && <p className="text-error text-sm text-center">{error}</p>}
                     </form>
