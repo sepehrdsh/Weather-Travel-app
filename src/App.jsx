@@ -10,6 +10,9 @@ import "flag-icons/css/flag-icons.min.css";
 import Footer from './Components/Footer';
 import Login from './Components/Login';
 import Signup from './Components/Signup';
+import Mytrip from "./Pages/Mytrip/Mytrip";
+
+
 
 function App() {
   return (
@@ -31,6 +34,7 @@ function App() {
         <Route path="/Login" element={<Login />} />
         <Route path="/Signup" element={<Signup />} />
         <Route path="/About" element={<About />} />
+        <Route path="/Mytrip" element={<Mytrip />} />
         <Route path="/continent/:continent" element={<Countries />} />
         <Route path="/country/:country" element={<CountryCard />} />
       </Routes>

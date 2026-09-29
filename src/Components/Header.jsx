@@ -1,11 +1,11 @@
 import Logo from "../assets/Images/Logo.png";
 import { NavLink, useNavigate } from "react-router-dom";
 import { useContext, useState } from "react";
-import Modal from "./Modal";
+import AuthModal from "./AuthModal";
 import { AuthContext } from "../Context/AuthenticateContext";
 
 function Header() {
-  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [modalType, setModalType] = useState(null);
   const { user, setUser } = useContext(AuthContext);
   const navigate = useNavigate();
 
@@ -13,7 +13,14 @@ function Header() {
     if (user) {
       navigate("/Favorites");
     } else {
-      setIsModalOpen(true);
+      setModalType("favorites");
+    }
+  }
+  function handleMytrip () {
+    if (user) {
+      navigate("/Mytrip");
+    } else {
+      setModalType("trips")
     }
   }
 
@@ -37,12 +44,14 @@ function Header() {
               </ul>
             </nav>
 
-            <div>
-              <button onClick={handleFavorite} className="btn btn-primary rounded-xl border border-indigo-400/30 bg-indigo-500/20 hover:bg-indigo-500/40 text-white pt-1"> علاقه‌مندی‌ها</button>
-
-              {isModalOpen && (
-                <Modal setIsModalOpen={setIsModalOpen} />
-              )}
+            <div className="flex gap-2">
+              <div>
+                <button onClick={handleFavorite} className="btn btn-primary rounded-xl border border-indigo-400/30 bg-indigo-500/20 hover:bg-indigo-500/40 text-white pt-1"> علاقه‌مندی‌ها </button>
+              </div>
+              <div>
+                <button onClick={handleMytrip} className="btn btn-primary rounded-xl border border-indigo-400/30 bg-indigo-500/20 hover:bg-indigo-500/40 text-white pt-1"> سفر های من </button>
+                {modalType && (<AuthModal setModalType = {setModalType} type={modalType} />)}
+              </div>
             </div>
           </div>
         </div>

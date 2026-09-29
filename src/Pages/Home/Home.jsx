@@ -2,8 +2,8 @@ import { useState } from "react";
 import CountriesNav from "./CountriesNav";
 import Hero from "./Hero";
 import CountryPC from "../CountryPC/CountryPC";
-import destinations from "../../Data/travelMockData";
-console.log(destinations);
+// import destinations from "../../Data/travelMockData";
+// console.log(destinations);
 
 function Home() {
     const [searchResult, setSearchResult] = useState(null);
