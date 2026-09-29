@@ -47,6 +47,9 @@ function Mytrip() {
     const [trips , setTrips] =useState([]);
     const[edit , setEdit] = useState(null);
     const [state , dispatch] = useReducer(tripState , initialTripState);
+    const [expenseTripId , setExpenseTripId] = useState(null);
+    const [expenseName , setExpenseName] = useState("");
+    const [expenseAmount , setExpenseAmount] = useState("");
 
     function closemodal () {
         setSelect(false);
@@ -66,6 +69,8 @@ function Mytrip() {
             id: Date.now(),
             destination : select,
             form : state,
+            // remaining : Number(state.budget) - travelTypePrices[state.travelType],
+            expenses : [],
         };
 
         if(edit) {
@@ -88,6 +93,26 @@ function Mytrip() {
         dispatch({type : "LOAD_TRIP" , payload : trip.form})
 
     }
+    
+    function handleAddExpense(tripId) {
+        if(expenseName === "" || expenseAmount === ""){
+            return;
+        }
+        const newExpense = {
+        id: Date.now(),
+        name: expenseName,
+        amount: Number(expenseAmount),
+    };
+        setTrips(trips.map((trip) =>
+        trip.id === tripId ? {...trip , form: {...trip.form , budget : Number(trip.form.budget) - Number(expenseAmount)},
+         expenses : [...trip.expenses , newExpense],}  : trip
+    ));
+
+    setExpenseName("");
+    setExpenseAmount("");
+    setExpenseTripId(null);
+
+    }
 
 return(
     <div className="flex gap-5">
@@ -101,11 +126,22 @@ return(
                 <div key={trip.id} className="card">
                     <h3>{trip.destination.title}</h3>
                     <p>type of trip : {trip.form.travelType}</p>
+                    <p>travel cost : {travelTypePrices[trip.form.travelType]}</p>
                     <p>companions : {trip.form.companions.join(" ، ")}</p>
                     <p>extra : {trip.form.extraCompanions.filter((n) =>n !=="").join(" ، ")}</p>
                     <p>budget : {trip.form.budget}</p>
+                    {trip.expenses.map((ex) => (
+                     <p key={ex.id}>{ex.name} : {ex.amount}</p>
+                    ))}
+                    {expenseTripId === trip.id && (
+                        <div className="mt-2">
+                            <input type="text" className="input" placeholder="done job" value={expenseName} onChange={(e) =>setExpenseName(e.target.value)} />
+                            <input type="number" className="input" placeholder="cost$" value={expenseAmount} onChange={(e) => setExpenseAmount(e.target.value)} />
+                            <button className="btn" onClick={()=> handleAddExpense(trip.id)}> submit </button>
+                        </div>
+                    )}
                     <div className="flex mt-3">
-                        <button className="btn"> add </button>
+                        <button className="btn" onClick={() => setExpenseTripId(trip.id)}> add </button>
                         <button className="btn" onClick={() => handleed(trip)}> edit </button>
                         <button className="btn" onClick={() => handleDel(trip.id)}> delete </button>
                     </div>
