@@ -3,24 +3,28 @@ import { NavLink, useNavigate } from "react-router-dom";
 import { useContext, useState } from "react";
 import AuthModal from "./AuthModal";
 import { AuthContext } from "../Context/AuthenticateContext";
+import { Menu, X } from "lucide-react";
 
 function Header() {
   const [modalType, setModalType] = useState(null);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
   const { user, setUser } = useContext(AuthContext);
   const navigate = useNavigate();
 
   function handleFavorite() {
+    setIsMenuOpen(false);
     if (user) {
       navigate("/Favorites");
     } else {
       setModalType("favorites");
     }
   }
-  function handleMytrip () {
+  function handleMytrip() {
+    setIsMenuOpen(false);
     if (user) {
       navigate("/Mytrip");
     } else {
-      setModalType("trips")
+      setModalType("trips");
     }
   }
 
@@ -35,6 +39,7 @@ function Header() {
       <div className="navbar min-h-16 text-white rounded-full bg-[#172b63]/70 backdrop-blur-xl border border-white/20 shadow-[0_8px_30px_rgba(0,0,0,0.15)] gap-5 px-7">
 
         <div className="navbar-start"><NavLink to="/"><img src={Logo} alt="SkyNow" className="w-32 md:w-50 " /> </NavLink></div>
+
         <div className="navbar-center hidden md:flex">
           <div className="flex items-center gap-10">
             <nav>
@@ -50,12 +55,16 @@ function Header() {
               </div>
               <div>
                 <button onClick={handleMytrip} className="btn btn-primary rounded-xl border border-indigo-400/30 bg-indigo-500/20 hover:bg-indigo-500/40 text-white pt-1"> سفر های من </button>
-                {modalType && (<AuthModal setModalType = {setModalType} type={modalType} />)}
               </div>
             </div>
           </div>
+          {modalType && (<AuthModal setModalType={setModalType} type={modalType} />)}
         </div>
-        <div className="navbar-end">
+
+        <button onClick={() => setIsMenuOpen(!isMenuOpen)} className="md:hidden btn btn-ghost btn-circle ms-auto text-white">          {isMenuOpen ? <X className="size-6" /> : <Menu className="size-6" />}
+        </button>
+
+        <div className="navbar-end hidden md:flex">
           {user ? (
             <div className="flex items-center gap-3">
               <span className="text-white font-bold">{user.fullname}</span>
@@ -69,6 +78,31 @@ function Header() {
           )}
         </div>
       </div>
+
+      {isMenuOpen && (
+        <div dir="rtl" className="md:hidden mt-2 flex flex-col gap-2 rounded-3xl bg-[#172b63]/90 backdrop-blur-xl border border-white/20 p-5 text-white">
+          <NavLink to="/" onClick={() => setIsMenuOpen(false)} className="py-2 border-b border-white/10"> صفحه اصلی </NavLink>
+          <NavLink to="/About" onClick={() => setIsMenuOpen(false)} className="py-2 border-b border-white/10"> درباره ما </NavLink>
+          <button onClick={handleFavorite} className="btn btn-primary rounded-xl bg-indigo-500/30 mt-2"> علاقه‌مندی‌ها </button>
+          <button onClick={handleMytrip} className="btn btn-primary rounded-xl bg-indigo-500/30"> سفر های من </button>
+
+          <div className="divider my-1"></div>
+
+          {user ? (
+            <div className="flex flex-col gap-2">
+              <span className="text-center font-bold">{user.fullname}</span>
+              <button onClick={() => { handleLogout(); setIsMenuOpen(false); }} className="btn rounded-xl bg-indigo-500/30"> خروج </button>
+            </div>
+          ) : (
+            <div className="flex flex-col gap-2">
+              <NavLink to="/Login" onClick={() => setIsMenuOpen(false)}><button className="btn btn-outline w-full rounded-xl"> ورود</button></NavLink>
+              <NavLink to="/Signup" onClick={() => setIsMenuOpen(false)}><button className="btn w-full rounded-xl bg-linear-to-r from-indigo-500 to-violet-500"> ثبت نام </button></NavLink>
+            </div>
+          )}
+        </div>
+      )}
+
+      {modalType && (<AuthModal setModalType={setModalType} type={modalType} />)}
     </header>
   );
 }

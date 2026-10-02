@@ -17,7 +17,7 @@ import Mytrip from "./Pages/Mytrip/Mytrip";
 function App() {
   return (
     <main
-      className="min-h-screen w-full overflow-hidden relative bg-[#020b2d] text-white"
+      className="min-h-screen w-full relative bg-[#020b2d] text-white"
       style={{
         backgroundImage: `
           radial-gradient(circle at 10% 35%, rgba(37, 99, 235, 0.35), transparent 25%),

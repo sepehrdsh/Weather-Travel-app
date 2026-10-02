@@ -1,6 +1,6 @@
 function Footer() {
     return (
-        <footer dir="rtl" className="w-full bg-blue-300 mt-10">
+        <footer dir="rtl" className="w-full bg-blue-800 mt-10">
             <div className=" mx-auto px-6 py-4 flex flex-col md:flex-row items-center justify-between gap-4">
                 <div className="flex items-center gap-2">
                     <span className="text-lg font-bold text-black">SkyNow</span>

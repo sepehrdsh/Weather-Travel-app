@@ -6,7 +6,7 @@ function Favorites() {
   const { favorites } = useContext(AuthContext);
 
   return (
-    <div className="bg-white min-h-screen py-10 px-6">
+    <div className="bg-[#040d29] min-h-screen py-10 px-6">
       {favorites.length === 0 ? (
         <p className="text-center text-base-content/60"> هنوز کشوری به علاقه‌مندی‌ها اضافه نکردی </p>
       ) : (

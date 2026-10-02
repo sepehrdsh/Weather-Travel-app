@@ -19,6 +19,10 @@ const travelTypeLabels = {
     air: "هوایی",
 };
 
+function formatPrice(amount) {
+    return amount.toLocaleString() + "تومان"
+}
+
 function tripState(state , action) {
 
     if(action.type === "SET_ID"){
@@ -63,6 +67,7 @@ function tripState(state , action) {
     const [expenseTripId , setExpenseTripId] = useState(null);
     const [expenseName , setExpenseName] = useState("");
     const [expenseAmount , setExpenseAmount] = useState("");
+    const [editingExpenseId , setEditingExpenseId] = useState(null);
 
     function updateTrips(newTrips) {
         setTrips(newTrips);
@@ -81,14 +86,39 @@ function tripState(state , action) {
         dispatch({type : "SET_ID" , payload: destination.id});
         
     }
+
+    function getTripById(id) {
+        for (let i = 0 ; i < trips.length; i++){
+            if(trips[i].id === id){
+                return trips[i];
+            }
+        }
+        return null;
+    }
     
     function handleAdd(){
+        const ticketPrice = travelTypePrices[state.travelType] || 0;
+
+        let totalExpense = 0;
+        let prevExpense = [];
+        if(edit){
+            const originalTrip = getTripById(edit);
+            if(originalTrip){
+                prevExpense = originalTrip.expenses;
+                for(let i =0 ; i <originalTrip.expenses.length ; i++){
+                    totalExpense += originalTrip.expenses[i].amount;
+                }
+            }
+        }
+
+        const remainig = Number(state.budget) - ticketPrice - totalExpense;
+
         const newTrip = {
             id: Date.now(),
             destination : select,
             form : state,
-            // remaining : Number(state.budget) - travelTypePrices[state.travelType],
-            expenses : [],
+            remaining :remainig,
+            expenses : edit ? prevExpense : [],
         };
 
         if(edit) {
@@ -111,25 +141,83 @@ function tripState(state , action) {
         dispatch({type : "LOAD_TRIP" , payload : trip.form})
 
     }
-    
-    function handleAddExpense(tripId) {
+
+    function handleSubmitExpense(tripId) {
         if(expenseName === "" || expenseAmount === ""){
             return;
         }
-        const newExpense = {
-        id: Date.now(),
-        name: expenseName,
-        amount: Number(expenseAmount),
-    };
-        updateTrips(trips.map((trip) =>
-        trip.id === tripId ? {...trip , form: {...trip.form , budget : Number(trip.form.budget) - Number(expenseAmount)},
-         expenses : [...trip.expenses , newExpense],}  : trip
-    ));
+                if (editingExpenseId) {
+            updateTrips(trips.map((trip) => {
+                if (trip.id !== tripId) {
+                    return trip;
+                }
 
-    setExpenseName("");
-    setExpenseAmount("");
-    setExpenseTripId(null);
+                let oldAmount = 0;
+                const newExpenses = trip.expenses.map((ex) => {
+                    if (ex.id === editingExpenseId) {
+                        oldAmount = ex.amount;
+                        return { ...ex, name: expenseName, amount: Number(expenseAmount) };
+                    }
+                    return ex;
+                });
 
+                const difference = oldAmount - Number(expenseAmount);
+
+                return {
+                    ...trip,
+                    remaining: trip.remaining + difference,
+                    expenses: newExpenses,
+                };
+            }));
+        } else {
+            const newExpense = {
+                id: Date.now(),
+                name: expenseName,
+                amount: Number(expenseAmount),
+            };
+
+            updateTrips(trips.map((trip) =>
+                trip.id === tripId
+                    ? { ...trip, remaining: trip.remaining - Number(expenseAmount), expenses: [...trip.expenses, newExpense] }
+                    : trip
+            ));
+        }
+
+        setExpenseName("");
+        setExpenseAmount("");
+        setExpenseTripId(null);
+        setEditingExpenseId(null);
+    }
+
+    function handleEditExpense(trip, expense) {
+        setExpenseTripId(trip.id);
+        setEditingExpenseId(expense.id);
+        setExpenseName(expense.name);
+        setExpenseAmount(String(expense.amount));
+    }
+
+    function handleDeleteExpense(tripId, expenseId) {
+        updateTrips(trips.map((trip) => {
+            if (trip.id !== tripId) {
+                return trip;
+            }
+
+            let deletedAmount = 0;
+            const newExpenses = [];
+            for (let i = 0; i < trip.expenses.length; i++) {
+                if (trip.expenses[i].id === expenseId) {
+                    deletedAmount = trip.expenses[i].amount;
+                } else {
+                    newExpenses.push(trip.expenses[i]);
+                }
+            }
+
+            return {
+                ...trip,
+                remaining: trip.remaining + deletedAmount,
+                expenses: newExpenses,
+            };
+        }));
     }
 
 return(
@@ -152,7 +240,7 @@ return(
                 </div>
             </section>
 
-            <aside className="rounded-2xl bg-base-200 p-4 md:p-5 lg:sticky lg:top-55">
+            <aside className="rounded-xl bg-base-200 p-4 md:p-5 lg:mt-19.5">
                 <h2 className="mb-5 text-lg font-bold md:text-xl">سفرهای من</h2>
                 {trips.length === 0 && (
                     <p className="text-sm text-base-content/60">هنوز سفری اضافه نشده</p>
@@ -163,11 +251,12 @@ return(
                                 <h3 className="text-base font-bold md:text-lg">{trip.destination.title}</h3>
                                 <div className="flex flex-wrap  gap-2">
                                     <span className="badge badge-secondary">{travelTypeLabels[trip.form.travelType]}</span>
-                                    <span className="badge badge-info "> هزینه بلیت: {travelTypePrices[trip.form.travelType]} </span>
+                                    <span className="badge badge-info "> هزینه بلیت: {formatPrice(travelTypePrices[trip.form.travelType])} </span>
                                 </div>
-                                <p className="text-sm text-pretty"> <span className="font-semibold"> همراهان: </span> {trip.form.companions.join(" ، ")} </p>{trip.form.extraCompanions.filter((n) => n !== "").length > 0 && (
+                                <p className="text-sm text-pretty"> <span className="font-semibold"> همراهان: </span> {trip.form.companions.join(" ، ")} </p>
+                                {trip.form.extraCompanions.filter((n) => n !== "").length > 0 && (
                                 <div className="text-sm text-pretty"> <span className="font-semibold">همراهان اضافه: </span>
-                                    <div className="mt-1 flex flex-wrap gap-1">
+                                    <div className="mt-1 flex flex-col gap-1">
                                         {trip.form.extraCompanions.filter((n) => n !== "").map((name, index) => (
                                                 <span className="badge badge-soft" key={index}>{name}</span>
                                             ))}
@@ -175,10 +264,19 @@ return(
                                 </div>
                             )}
 
-                                <p className="text-sm text-center mr-5 text-white font-extrabold badge badge-primary"> بودجه باقی‌مانده: {trip.form.budget}</p>
+                                <p className={`text-sm text-center mr-5 text-white font-extrabold badge ${trip.remaining < 0 ? "badge-error" : "badge-primary"}`}> بودجه باقی‌مانده: {formatPrice(trip.remaining)}</p>
                                 {trip.expenses.length > 0 && (
                                     <div className="mt-1 flex flex-col gap-1 border-t border-base-300 pt-2">
-                                        {trip.expenses.map((ex) => (<p key={ex.id} className="flex justify-between text-sm"><span>{ex.name}</span><span className="font-semibold">{ex.amount}</span></p>))}
+                                        {trip.expenses.map((ex) => (
+                                            <div key={ex.id} className="flex items-center justify-between text-sm">
+                                                <span>{ex.name}</span>
+                                                <div className="flex items-center gap-2">
+                                                    <span className="font-semibold">{formatPrice(ex.amount)}</span>
+                                                    <button className="btn btn-ghost btn-xs" onClick={() => handleEditExpense(trip, ex)}>ویرایش</button>
+                                                    <button className="btn btn-ghost btn-xs text-error" onClick={() => handleDeleteExpense(trip.id, ex.id)}>حذف</button>
+                                                </div>
+                                            </div>
+                                        ))}
                                     </div>
                                 )}
 
@@ -186,7 +284,7 @@ return(
                                     <div className="mt-2 flex flex-col gap-2">
                                         <input type="text" className="input input-bordered input-sm w-full" placeholder="کجا رفتی / چیکار کردی" value={expenseName} onChange={(e) => setExpenseName(e.target.value)} />
                                         <input type="number" className="input input-bordered input-sm w-full" placeholder="هزینه" value={expenseAmount} onChange={(e) => setExpenseAmount(e.target.value)}/>
-                                        <button className="btn btn-primary btn-sm" onClick={() => handleAddExpense(trip.id)}> ثبت هزینه </button>
+                                        <button className="btn btn-primary btn-sm" onClick={() => handleSubmitExpense(trip.id)}> {editingExpenseId ? "ذخیره ویرایش" : "ثبت هزینه"} </button>
                                     </div>
                                 )}
 
@@ -220,7 +318,7 @@ return(
                         </select>
                         {state.travelType && (
                             <p className="text-sm text-base-content/70">
-                                هزینه: {travelTypePrices[state.travelType]}
+                                هزینه بلیط: {formatPrice(travelTypePrices[state.travelType])}
                             </p>
                         )}
                     </div>
@@ -246,43 +344,15 @@ return(
 
                     <div className="flex flex-col gap-2 mt-2">
                         <label className="label-text text-sm font-semibold">همراهان اضافه (اختیاری)</label>
-                        <input
-                            type="text"
-                            className="input input-bordered w-full"
-                            placeholder="نام همراه ۱"
-                            value={state.extraCompanions[0]}
-                            onChange={(e) => dispatch({ type: "SET_NAME", index: 0, payload: e.target.value })}
-                        />
-                        <input
-                            type="text"
-                            className="input input-bordered w-full"
-                            placeholder="نام همراه ۲"
-                            value={state.extraCompanions[1]}
-                            onChange={(e) => dispatch({ type: "SET_NAME", index: 1, payload: e.target.value })}
-                        />
-                        <input
-                            type="text"
-                            className="input input-bordered w-full"
-                            placeholder="نام همراه ۳"
-                            value={state.extraCompanions[2]}
-                            onChange={(e) => dispatch({ type: "SET_NAME", index: 2, payload: e.target.value })}
-                        />
+                        <input type="text" className="input input-bordered w-full" placeholder="نام همراه ۱" value={state.extraCompanions[0]} onChange={(e) => dispatch({ type: "SET_NAME", index: 0, payload: e.target.value })}/>
+                        <input type="text" className="input input-bordered w-full" placeholder="نام همراه ۲" value={state.extraCompanions[1]} onChange={(e) => dispatch({ type: "SET_NAME", index: 1, payload: e.target.value })}/>
+                        <input type="text" className="input input-bordered w-full" placeholder="نام همراه ۳" value={state.extraCompanions[2]} onChange={(e) => dispatch({ type: "SET_NAME", index: 2, payload: e.target.value })}/>
                     </div>
-
                     <div className="flex flex-col gap-1 mt-2 mb-2">
-                        <label className="label-text text-sm font-semibold">بودجه کل</label>
-                        <input
-                            type="number"
-                            className="input input-bordered w-full"
-                            placeholder="مثلا 5000"
-                            value={state.budget}
-                            onChange={(e) => dispatch({ type: "SET_BUDGET", payload: e.target.value })}
-                        />
+                        <label className="label-text text-sm font-semibold">بودجه کل (تومان)</label>
+                        <input type="number" className="input input-bordered w-full" placeholder="مثلا 500000" value={state.budget} onChange={(e) => dispatch({ type: "SET_BUDGET", payload: e.target.value })}/>
                     </div>
-
-                    <button type="button" className="btn btn-primary w-full" onClick={handleAdd}>
-                        {edit ? "ذخیره تغییرات" : "افزودن به مقصد"}
-                    </button>
+                    <button type="button" className="btn btn-primary w-full" onClick={handleAdd}>{edit ? "ذخیره تغییرات" : "افزودن به مقصد"}</button>
                 </div>
             </Modal>
         )}

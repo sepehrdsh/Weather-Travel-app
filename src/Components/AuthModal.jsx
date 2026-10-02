@@ -15,7 +15,7 @@ return (
     <Modal onClose={handleClose}>
         <div>
         {type === "favorites" ? (
-        <h3 className="mt-5 text-center text-lg font-bold leading-8"> برای دیدن علاقه‌مندی‌ها <br /> وارد شوید یا ثبت نام کنید </h3>
+        <h3 className="mt-3 text-center text-lg font-bold leading-9"> برای دیدن علاقه‌مندی‌ها <br /> وارد شوید یا ثبت نام کنید </h3>
         ) : type === "trips" ? (
         <h3 className="mt-5 text-center text-lg font-bold leading-8"> برای دیدن سفر های من <br /> وارد شوید یا ثبت نام کنید </h3>
         ) : ( 
