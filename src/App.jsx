@@ -10,11 +10,14 @@ import "flag-icons/css/flag-icons.min.css";
 import Footer from './Components/Footer';
 import Login from './Components/Login';
 import Signup from './Components/Signup';
+import Mytrip from "./Pages/Mytrip/Mytrip";
+
+
 
 function App() {
   return (
     <main
-      className="min-h-screen w-full overflow-hidden relative bg-[#020b2d] text-white"
+      className="min-h-screen w-full relative bg-[#020b2d] text-white"
       style={{
         backgroundImage: `
           radial-gradient(circle at 10% 35%, rgba(37, 99, 235, 0.35), transparent 25%),
@@ -31,6 +34,7 @@ function App() {
         <Route path="/Login" element={<Login />} />
         <Route path="/Signup" element={<Signup />} />
         <Route path="/About" element={<About />} />
+        <Route path="/Mytrip" element={<Mytrip />} />
         <Route path="/continent/:continent" element={<Countries />} />
         <Route path="/country/:country" element={<CountryCard />} />
       </Routes>

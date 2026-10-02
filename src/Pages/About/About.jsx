@@ -135,7 +135,7 @@ function About() {
             </section>
 
             <section className="px-6 py-20 bg-primary">
-                <div className="w-2xl mx-auto text-center">
+                 <div className="w-full sm:w-2xl mx-auto text-center">
                     <h2 className="text-3xl font-bold text-white">
                         همین حالا شروع کن
                     </h2>

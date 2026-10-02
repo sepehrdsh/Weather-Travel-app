@@ -1,9 +1,11 @@
 import { useState, useEffect } from "react";
-import { useParams } from "react-router-dom";
-import { HeartPlus } from "lucide-react";
+import { Link, Navigate, useParams } from "react-router-dom";
+import { Heart } from "lucide-react";
 import Modal from "../../Components/Modal";
 import { AuthContext  } from "../../Context/AuthenticateContext";
 import { useContext } from "react";
+import  AuthModal  from "../../Components/AuthModal";
+import { NotebookText } from  "lucide-react";
 
 
 
@@ -42,6 +44,13 @@ function CountryCard() {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
     const [isModalOpen , setIsModalOpen] = useState(false);
+    const isFavorite = favorites.some((fav) => fav.code === country);
+    const [message , setMessage] = useState("");
+
+
+    function handleclose () {
+        setIsModalOpen(false);
+    }
 
     function handleHeartClick (){
         if(!user) {
@@ -51,23 +60,21 @@ function CountryCard() {
 
         }
 
-        let alreadyExists = false;
-        for(let i =0; i< favorites.length ; i++) {
-            if(favorites[i].code === country){
-                alreadyExists = true;
-            }
-        }
-        if(alreadyExists) {
-             console.log("این کشور قبلاً به علاقه‌مندی‌ها اضافه شده");
-            return;
-        }
+        let updateFavorites;
 
-        const newFavorite = {
-            code : country,
-            name: countryData.names?.common,
-        };
+        if(isFavorite) {
+            updateFavorites = favorites.filter((fav) => fav.code !== country);
+            setMessage("از علاقه مندی ها حذف شد")
+        } else {
+            const newFavorite = {
+                code : country,
+                name: countryData.names?.common,
+            };
+            updateFavorites = [...favorites , newFavorite];
+            setMessage("به علاقه مندی ها اضافه شد");
 
-        const updateFavorites = [...favorites , newFavorite];
+        }
+        setTimeout(() => setMessage(""), 2000);
         setFavorites(updateFavorites);
         localStorage.setItem("favorites" , JSON.stringify(updateFavorites));
     }
@@ -130,8 +137,8 @@ function CountryCard() {
     }
 
     return (
-        <div dir="rtl" className="flex justify-center py-10">
-            <div className="card w-96 bg-base-100 shadow-xl">
+        <div dir="rtl" className="flex flex-col items-center justify-center py-10">
+            <div className="card w-full max-w-sm bg-base-100 shadow-xl">                
                 <div className="card-body flex">
                     <div className="flex items-center justify-center">
                      <span className={`fi fi-${countryData.codes?.alpha_2?.toLowerCase()} text-9xl`}></span>                    </div>
@@ -163,13 +170,19 @@ function CountryCard() {
                             </div>
                         )}
 
-                </div>
-                <div dir="ltr" className="pl-3 mb-1">
-                    <button onClick={handleHeartClick} className="btn"><HeartPlus className="size-10" />like</button>
-                    {isModalOpen && <Modal setIsModalOpen={setIsModalOpen} />}
-                </div>
+                </div> 
             </div>
+            <div className="flex gap-5 pr-70">
+                <Link to="/Mytrip" className="mt-2"> <NotebookText className="size-10" /> </Link>
+                <button onClick={handleHeartClick} className="mt-1 cursor-pointer group"><Heart className="size-11 transition-transform duration-100 group-active:scale-75" fill={isFavorite ? "red" : "white"} color={isFavorite ? "red" : "currentColor" } /></button>
+                {isModalOpen && (
+                <AuthModal setModalType={() => setIsModalOpen(false)} type="favorites" />
+                )}
+                
+            </div>
+            <span className="h-4 text-xs text-base-content/70">{message}</span>
         </div>
+
     );
 }
 

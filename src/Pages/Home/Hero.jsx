@@ -39,8 +39,8 @@ function Hero({ onSearchResult }) {
 
   return (
     <section className="w-full px-6 py-12">
-      <div className="max-w-7xl mx-auto flex items-center gap-12">
-        <div className="w-1/2 text-right">
+      <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-12">
+        <div className="w-full md:w-1/2 text-right">
           <div className="mb-5"></div>
           <div className="mb-6">
             <p className="text-white text-5xl font-bold leading-[1.7]"><span className="text-indigo-400"></span></p>
@@ -65,7 +65,7 @@ function Hero({ onSearchResult }) {
           </form>
         </div>
 
-        <div className="w-1/2 relative flex items-center justify-center py-6">
+        <div className="w-full md:w-1/2 relative flex items-center justify-center py-6">
           <div className="absolute -top-0.5 left-15 w-30 h-10 bg-indigo-400/20 rounded-full -rotate-12 blur-sm"></div>
           <div className="absolute top-1/3 -left-8 w-7 h-24 bg-blue-400/20 rounded-full rotate-6 blur-sm"></div>
           <div className="absolute -bottom-2 left-20 w-24 h-14 bg-violet-500/30 rounded-full -rotate-6 blur-sm"></div>
